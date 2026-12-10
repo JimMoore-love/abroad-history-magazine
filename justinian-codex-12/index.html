@@ -48,9 +48,9 @@
   --byz-2:#8fa5b8;
   --line:rgba(27,25,23,.24);
   --line-2:rgba(184,144,46,.42);
-  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",Georgia,serif;
-  --sans:"PingFang SC","Microsoft YaHei",Arial,sans-serif;
-  --lat:Georgia,"Times New Roman",serif;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman","Source Han Serif SC","Noto Serif SC","Songti SC",STSong,"SimSun",serif;
+  --sans:"Optima","Gill Sans MT","Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --lat:"Times New Roman",Georgia,serif;
 }
 
 *{box-sizing:border-box}
@@ -208,7 +208,7 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
   border:1px solid var(--aur);color:var(--purp);
   font-family:var(--sans);font-size:9px;letter-spacing:.22em;
 }
-.icon > div > p{margin:0;font-size:13.5px;line-height:1.98;color:var(--ink-2);text-align:justify}
+.icon > div > p{margin:0;font-size:13.6px;line-height:1.98;color:var(--ink-2);text-align:justify}
 .icon > div > p > em{font-style:normal;color:var(--purp)}
 
 /* ---------- 金箔引文 .chrys（深紫底金字 + 四角十字） ---------- */
@@ -241,7 +241,7 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
 .tess > .tr.k > .tl{color:var(--purp);font-weight:700}
 .tess > .tr > .ty{font-family:var(--lat);font-size:12px;color:var(--byz);letter-spacing:.05em}
 .tess > .tr.k > .ty{color:var(--purp);font-weight:700}
-.tess > .tr > .tx{font-size:13.4px;line-height:1.94;color:var(--ink-2);text-align:justify}
+.tess > .tr > .tx{font-size:13.6px;line-height:1.94;color:var(--ink-2);text-align:justify}
 
 /* ---------- 法令条目 .edict ---------- */
 .edict{margin:26px 0 22px;border-top:2px solid var(--purp)}
@@ -274,7 +274,7 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
 .rubric > .rb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding:10px 14px;border-bottom:1px dotted var(--line-2)}
 .rubric > .rb:last-child{border-bottom:0}
 .rubric > .rb > .rl{font-family:var(--lat);font-size:14.4px;line-height:1.7;color:var(--purp);text-align:justify}
-.rubric > .rb > .rg{font-family:var(--serif);font-size:13.4px;line-height:1.8;color:var(--ink-2);text-align:justify}
+.rubric > .rb > .rg{font-family:var(--serif);font-size:13.6px;line-height:1.8;color:var(--ink-2);text-align:justify}
 
 /* ---------- 穹顶层级条 .dome ---------- */
 .dome{margin:28px 0 24px;border-top:1px solid var(--aur);border-bottom:1px solid var(--aur);padding:8px 0}
@@ -300,13 +300,13 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
   box-shadow:inset 0 0 0 4px var(--aur-2), inset 0 0 0 5px rgba(74,31,61,.42);
 }
 .solidus > div > b{display:block;margin:0 0 6px;font-family:var(--sans);font-size:9.6px;letter-spacing:.24em;color:var(--purp);font-weight:400}
-.solidus > div > p{margin:0;font-size:13.4px;line-height:1.96;color:var(--ink-2);text-align:justify}
+.solidus > div > p{margin:0;font-size:13.6px;line-height:1.96;color:var(--ink-2);text-align:justify}
 
 /* ---------- 圣物陈列 .relics ---------- */
 .relics{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 22px;margin:26px 0 20px;align-items:start}
 .relics img{display:block;width:100%;height:auto;background:var(--paper);border:1px solid rgba(184,144,46,.6);padding:7px}
 .relics h4{font-size:20px;margin:0 0 12px}
-.relics p{font-size:14px;color:var(--ink-2);line-height:1.94;margin:0 0 11px}
+.relics p{font-size:14.5px;color:var(--ink-2);line-height:1.94;margin:0 0 11px}
 .relics .srcx{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);letter-spacing:.03em;margin:0}
 
 /* ---------- 双联圣像对读 .diptych ---------- */
@@ -349,9 +349,9 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
   text-decoration:none;color:inherit;
 }
 .toc > a > .no{font-family:var(--lat);font-size:11.5px;letter-spacing:.08em;color:var(--purp)}
-.toc > a > .ti{font-size:14.4px;color:var(--ink)}
+.toc > a > .ti{font-size:15.4px;color:var(--ink)}
 .toc > a > .fnum{font-family:var(--lat);font-size:11px;color:var(--byz);text-align:right}
-.tbl{width:100%;border-collapse:collapse;margin:26px 0 22px;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;margin:26px 0 22px;font-size:15px}
 .tbl th{
   font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.16em;color:var(--paper-3);
   background-color:var(--byz);padding:9px 12px;text-align:left;
@@ -365,7 +365,7 @@ h2.chapter .em{display:block;font-size:12.5px;font-weight:400;letter-spacing:.15
 .map{margin:28px 0 14px;padding:12px;background-color:var(--paper-3);border:1px solid var(--line-2)}
 .map svg{display:block;width:100%;height:auto}
 .pull{margin:36px 0;padding:24px 18px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
-.pull > p{margin:0;font-size:18px;line-height:1.9;color:var(--purp);text-align:center}
+.pull > p{margin:0;font-size:clamp(19px,2.4vw,25px);line-height:1.8;font-weight:600;color:var(--ink);text-align:center}
 .cap{margin:24px 0;padding:14px 16px;background-color:var(--paper-2);border-top:1px solid var(--aur);border-bottom:1px solid var(--aur);font-size:12px;line-height:1.94;color:var(--ink-2);text-align:justify}
 .cap > b{color:var(--purp)}
 
