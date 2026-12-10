@@ -41,14 +41,16 @@
 │   └── index.html                 ← 第 10 期《达哈蒙祖》· 苏庇路里乌玛一世（赫梯）
 ├── trajan-dacia-11/
 │   └── index.html                 ← 第 11 期《石柱》· 图拉真（罗马 · 帝国）
+├── justinian-codex-12/
+│   └── index.html                 ← 第 12 期《法典》· 查士丁尼（东罗马 · 拜占庭）
 └── .github/workflows/deploy.yml   ← CI/CD：push 即上线
 ```
 
 **工程侧**（不出现在本仓库）：`../caesar-rubicon-1/`、`../alexander-hellespont-2/`、
 `../hammurabi-blackstone-3/`、`../ramesses-kadesh-4/`、`../hannibal-cannae-5/`、
 `../cyrus-anshan-6/`、`../pericles-longwalls-7/`、`../david-kidron-8/`、
-`../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/` 与 `../trajan-dacia-11/`
-（各期构建工程，含 `parts/` 分片、
+`../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/`、`../trajan-dacia-11/` 与
+`../justinian-codex-12/`（各期构建工程，含 `parts/` 分片、
 `_build.py` / `_verify.py` / `_css.js` / `_smoke.js` 三件套、`_maps.py` 舆图引擎、
 `_img_post.py` 插画后处理），以及系列级脚本 `../_deploy_prep.py`、`../_gh_secrets.py`。
 
@@ -69,8 +71,9 @@
 | 09 | 烬书 | 亚述巴尼拔 | 亚述 | `ashurbanipal-nineveh-9` |
 | 10 | 达哈蒙祖 | 苏庇路里乌玛一世 | 赫梯 | `suppiluliuma-dahamunzu-10` |
 | 11 | 石柱 | 图拉真 | 罗马 · 帝国 | `trajan-dacia-11` |
+| 12 | 法典 | 查士丁尼 | 东罗马 · 拜占庭 | `justinian-codex-12` |
 
-> 共 **11 期 / 11 个文明**。首页每页 3 期，现为 4 页。
+> 共 **12 期 / 12 个文明**。首页每页 3 期，现为 4 页。
 
 ### 第 01 期体量
 
@@ -203,6 +206,18 @@
 | 图表 | 10 幅（目录、柱段年表、门第与官职表、军团名录、旋带分格、兵力条、里程与年数、三省与一弃表、继承四说表、两造并列） |
 | 图幅合计 | 24 幅 + 封面 1 幅（无编号） |
 | 单文件体积 | 约 4.31 MB（全部图片 base64 内嵌） |
+
+### 第 12 期体量
+
+| 项 | 数 |
+|---|---|
+| 页 | 11（封面 / 开篇 / 六卷 / 图版 / 对读 / 卷终） |
+| 汉字 | 约 25,319（去标签后计） |
+| AI 生成插画 | 12 幅（封面 1 + 正文 11，封面无编号） |
+| 舆图与示意图 | 3 幅（色雷斯与君士坦丁堡 / 北非与意大利战场两幅程序依真实经纬度绘制，圣索菲亚平面一幅为手绘示意、不按比例） |
+| 图表 | 16 幅（目录、镶嵌编年格、四部书、双语对照、编纂时间线、尼卡纪事、穹顶营造、收复年表、瘟疫记录、图幅总目、两造并列等） |
+| 图幅合计 | 30 幅 + 封面 1 幅（无编号） |
+| 单文件体积 | 约 4.09 MB（全部图片 base64 内嵌） |
 
 ---
 
