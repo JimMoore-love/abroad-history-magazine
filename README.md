@@ -43,6 +43,8 @@
 │   └── index.html                 ← 第 11 期《石柱》· 图拉真（罗马 · 帝国）
 ├── justinian-codex-12/
 │   └── index.html                 ← 第 12 期《法典》· 查士丁尼（东罗马 · 拜占庭）
+├── charlemagne-coronation-13/
+│   └── index.html                 ← 第 13 期《加冕》· 查理曼（法兰克 · 加洛林）
 └── .github/workflows/deploy.yml   ← CI/CD：push 即上线
 ```
 
@@ -50,7 +52,7 @@
 `../hammurabi-blackstone-3/`、`../ramesses-kadesh-4/`、`../hannibal-cannae-5/`、
 `../cyrus-anshan-6/`、`../pericles-longwalls-7/`、`../david-kidron-8/`、
 `../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/`、`../trajan-dacia-11/` 与
-`../justinian-codex-12/`（各期构建工程，含 `parts/` 分片、
+`../justinian-codex-12/`、`../charlemagne-coronation-13/`（各期构建工程，含 `parts/` 分片、
 `_build.py` / `_verify.py` / `_css.js` / `_smoke.js` 三件套、`_maps.py` 舆图引擎、
 `_img_post.py` 插画后处理），以及系列级脚本 `../_deploy_prep.py`、`../_gh_secrets.py`。
 
@@ -72,8 +74,9 @@
 | 10 | 达哈蒙祖 | 苏庇路里乌玛一世 | 赫梯 | `suppiluliuma-dahamunzu-10` |
 | 11 | 石柱 | 图拉真 | 罗马 · 帝国 | `trajan-dacia-11` |
 | 12 | 法典 | 查士丁尼 | 东罗马 · 拜占庭 | `justinian-codex-12` |
+| 13 | 加冕 | 查理曼 | 法兰克 · 加洛林 | `charlemagne-coronation-13` |
 
-> 共 **12 期 / 12 个文明**。首页每页 3 期，现为 4 页。
+> 共 **13 期 / 13 个文明**。首页每页 3 期，现为 5 页。
 
 ### 第 01 期体量
 
@@ -218,6 +221,18 @@
 | 图表 | 16 幅（目录、镶嵌编年格、四部书、双语对照、编纂时间线、尼卡纪事、穹顶营造、收复年表、瘟疫记录、图幅总目、两造并列等） |
 | 图幅合计 | 30 幅 + 封面 1 幅（无编号） |
 | 单文件体积 | 约 4.09 MB（全部图片 base64 内嵌） |
+
+### 第 13 期体量
+
+| 项 | 数 |
+|---|---|
+| 页 | 11（封面 / 开篇 / 六卷 / 图版 / 对读 / 卷终） |
+| 汉字 | 约 23,162（去标签后计） |
+| AI 生成插画 | 12 幅（封面 1 + 正文 11，封面无编号） |
+| 舆图与示意图 | 3 幅（法兰克核心区 / 加洛林帝国极盛疆域两幅程序依真实经纬度绘制，亚琛宫廷教堂平面一幅为手绘示意、不按比例） |
+| 图表 | 12 幅（目录、编年柱、宫廷官职册、三语铭帖、御玺、器物陈列、图幅总目、两造并列等） |
+| 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
+| 单文件体积 | 约 3.89 MB（全部图片 base64 内嵌） |
 
 ---
 
