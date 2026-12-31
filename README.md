@@ -49,6 +49,8 @@
 │   └── index.html                 ← 第 14 期《巴格达》· 哈伦·拉希德（阿拉伯 · 伊斯兰）
 ├── harald-hardrada-15/
 │   └── index.html                 ← 第 15 期《铁腕》· 哈拉尔德·西居尔兹松（北欧 · 维京）
+├── alfred-candle-16/
+│   └── index.html                 ← 第 16 期《燃烛》· 阿尔弗雷德（英格兰）
 └── .github/workflows/deploy.yml   ← CI/CD：push 即上线
 ```
 
@@ -56,7 +58,7 @@
 `../hammurabi-blackstone-3/`、`../ramesses-kadesh-4/`、`../hannibal-cannae-5/`、
 `../cyrus-anshan-6/`、`../pericles-longwalls-7/`、`../david-kidron-8/`、
 `../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/`、`../trajan-dacia-11/` 与
-`../justinian-codex-12/`、`../charlemagne-coronation-13/`、`../harun-baghdad-14/`、`../harald-hardrada-15/`（各期构建工程，含 `parts/` 分片、
+`../justinian-codex-12/`、`../charlemagne-coronation-13/`、`../harun-baghdad-14/`、`../harald-hardrada-15/`、`../alfred-candle-16/`（各期构建工程，含 `parts/` 分片、
 `_build.py` / `_verify.py` / `_css.js` / `_smoke.js` 三件套、`_maps.py` 舆图引擎、
 `_img_post.py` 插画后处理），以及系列级脚本 `../_deploy_prep.py`、`../_gh_secrets.py`。
 
@@ -81,8 +83,9 @@
 | 13 | 加冕 | 查理曼 | 法兰克 · 加洛林 | `charlemagne-coronation-13` |
 | 14 | 巴格达 | 哈伦·拉希德 | 阿拉伯 · 伊斯兰 | `harun-baghdad-14` |
 | 15 | 铁腕 | 哈拉尔德·西居尔兹松 | 北欧 · 维京 | `harald-hardrada-15` |
+| 16 | 燃烛 | 阿尔弗雷德 | 英格兰 | `alfred-candle-16` |
 
-> 共 **15 期 / 15 个文明**。首页每页 3 期，现为 5 页。
+> 共 **16 期 / 16 个文明**。首页每页 3 期，现为 6 页。
 
 ### 第 01 期体量
 
@@ -264,6 +267,18 @@
 | 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
 | 单文件体积 | 约 3.26 MB（全部图片 base64 内嵌） |
 
+### 第 16 期体量
+
+| 项 | 数 |
+|---|---|
+| 页 | 11（封面 / 开篇 / 六卷 / 图版 / 对读 / 卷终） |
+| 汉字 | 约 31,092（去标签后计，含样式前文本） |
+| AI 生成插画 | 12 幅（封面 1 + 正文 11，封面无编号） |
+| 舆图与示意图 | 3 幅（不列颠诸国与丹法区 / 古思鲁姆进路与爱丁顿两幅程序依真实经纬度绘制，阿瑟尔尼沼泽要塞示意一幅为手绘示意、不按比例） |
+| 图表 | 15 幅（居中圆章页眉、左朱章章头、批注帖、书卷引文、编年轴、三列金线名录、羊皮契据、比例横条、同底双栏对读、折叠账页、封面起首字、图幅总目、体例说明等） |
+| 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
+| 单文件体积 | 约 3.08 MB（全部图片 base64 内嵌） |
+
 ---
 
 ## 新增一期的流程
@@ -436,6 +451,23 @@ tar 管道上传到 /usr/share/nginx/html/abroad-history-magazine/
 > 卷终改深松绿 `.end`（--pine-2 #13251f），新增真表格「图幅总目」`.skra` 与独立的「本期体例说明」卷终块 `.skyring`（替掉第 14 期 `.khazna`）；
 > 页脚改三格 `.fotr`／`.fr`（替掉第 14 期 `.waqf`／`.imza`）；
 > 与第 01—14 期旧容器**互斥**（冒烟以第 13、14 期 42 个旧类名做否定断言，命中 0），
+> 并对上述 14 项结构差异逐条正面断言。
+
+> 第 16 期《燃烛》再换为「温彻斯特抄本 · 泥金边饰」——
+> 版面骨架换成左侧贯通竖饰栏（`.page::before`，朱金相间抄本边栏纹）配右侧双细竖线与两道内嵌细线书框（替掉第 15 期上下齿饰带）；
+> 页眉改三格 `.incipit`／`.in-tit`／`.in-no`（居中圆章页码）／`.in-fol`（替掉第 15 期 `.stafn`）；
+> 章头改左置朱底罗马数字章 `.rubrica`／`.rb-no`／`.rb-n`／`.rb-s`／`.rb-body`／`.rb-lat`／`.rb-em`（替掉第 15 期 `.langskip`／`.skjold`）；
+> 夹注改左浮动批注帖 `.margen`／`.mg-k`（左缘竖纹，替掉第 15 期右浮动 `.thatr`）；
+> 引文改左右双线夹持的书卷引文 `.pericope`／`.per-h`／`.per-t`／`.per-s`（替掉第 15 期 `.mal`／`.wax`）；
+> 年表改菱形点编年轴 `.cronica`／`.cr-h`／`.cr-row`／`.cr-y`／`.cr-e`（替掉第 15 期 `.annal`）；
+> 名录改三列金线名录 `.catal`／`.ct`／`.ct-no`／`.ct-nm`／`.ct-ps`（替掉第 15 期四列 `.leid`）；
+> 铭帖改上下扇形齿边羊皮契据 `.diploma`／`.dp-h`／`.dp-t`／`.dp-sig`（替掉第 15 期 `.satt`／`.steinn`）；
+> 图例改比例横条 `.mensi`／`.me-title`／`.me-row`／`.me-l`／`.me-track`／`.me-fill`／`.me-v`／`.me-note`（替掉第 15 期 `.floti`）；
+> 对读改同底双栏朱界 `.disputa`／`.ds-side.one`／`.ds-side.two`／`.ds-mark`／`.ds-h`／`.ds-p`，另设两造所据账页 `.ledger`／`.lg-t`／`.lg-n`（替掉第 15 期深浅双栏 `.tveir`）；
+> 封面改居中巨字 `.codex`／`.cx-lat`／`.cx-name`／`.cx-drop`（朱底起首字）／`.cx-rule`／`.cx-iss`／`.cx-art`／`.cx-fact`／`.cx-edge`（替掉第 15 期 `.drakki`）；
+> 卷终改深枣红 `.end`（--ox #2b1713），卷终文字改 `.explicit`／`.ex-sig` + `.triquetra`，真表格「图幅总目」改 `.summarium`、体例说明改 `.colophon`／`.col-h`，页脚改三格 `.pedil`／`.pe-r`（替掉第 15 期 `.minni`／`.skra`／`.skyring`／`.fotr`）；
+> 目录改朱序点线 `.indiculus`／`.ic-no`／`.ic-ti`／`.ic-pg`（替掉第 15 期 `.toc`）；
+> 与第 01—15 期旧容器**互斥**（冒烟以 69 个旧类名做精确 class token 集合否定断言，命中 0），
 > 并对上述 14 项结构差异逐条正面断言。
 
 ## 许可
