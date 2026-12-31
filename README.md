@@ -47,6 +47,8 @@
 │   └── index.html                 ← 第 13 期《加冕》· 查理曼（法兰克 · 加洛林）
 ├── harun-baghdad-14/
 │   └── index.html                 ← 第 14 期《巴格达》· 哈伦·拉希德（阿拉伯 · 伊斯兰）
+├── harald-hardrada-15/
+│   └── index.html                 ← 第 15 期《铁腕》· 哈拉尔德·西居尔兹松（北欧 · 维京）
 └── .github/workflows/deploy.yml   ← CI/CD：push 即上线
 ```
 
@@ -54,7 +56,7 @@
 `../hammurabi-blackstone-3/`、`../ramesses-kadesh-4/`、`../hannibal-cannae-5/`、
 `../cyrus-anshan-6/`、`../pericles-longwalls-7/`、`../david-kidron-8/`、
 `../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/`、`../trajan-dacia-11/` 与
-`../justinian-codex-12/`、`../charlemagne-coronation-13/`、`../harun-baghdad-14/`（各期构建工程，含 `parts/` 分片、
+`../justinian-codex-12/`、`../charlemagne-coronation-13/`、`../harun-baghdad-14/`、`../harald-hardrada-15/`（各期构建工程，含 `parts/` 分片、
 `_build.py` / `_verify.py` / `_css.js` / `_smoke.js` 三件套、`_maps.py` 舆图引擎、
 `_img_post.py` 插画后处理），以及系列级脚本 `../_deploy_prep.py`、`../_gh_secrets.py`。
 
@@ -78,8 +80,9 @@
 | 12 | 法典 | 查士丁尼 | 东罗马 · 拜占庭 | `justinian-codex-12` |
 | 13 | 加冕 | 查理曼 | 法兰克 · 加洛林 | `charlemagne-coronation-13` |
 | 14 | 巴格达 | 哈伦·拉希德 | 阿拉伯 · 伊斯兰 | `harun-baghdad-14` |
+| 15 | 铁腕 | 哈拉尔德·西居尔兹松 | 北欧 · 维京 | `harald-hardrada-15` |
 
-> 共 **14 期 / 14 个文明**。首页每页 3 期，现为 5 页。
+> 共 **15 期 / 15 个文明**。首页每页 3 期，现为 5 页。
 
 ### 第 01 期体量
 
@@ -249,6 +252,18 @@
 | 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
 | 单文件体积 | 约 4.26 MB（全部图片 base64 内嵌） |
 
+### 第 15 期体量
+
+| 项 | 数 |
+|---|---|
+| 页 | 11（封面 / 开篇 / 六卷 / 图版 / 对读 / 卷终） |
+| 汉字 | 约 28,042（去标签后计） |
+| AI 生成插画 | 12 幅（封面 1 + 正文 11，封面无编号） |
+| 舆图与示意图 | 3 幅（从尼达罗斯到君士坦丁堡 / 一〇六六年三路争位两幅程序依真实经纬度绘制，斯坦福桥战场示意一幅为手绘示意、不按比例） |
+| 图表 | 14 幅（长船横桁章头、叙事帖、法谚牌、编年表、四列征召表、刻符石、契约书、船队比例条、深浅双栏对读、封面龙首、图幅总目、体例说明等） |
+| 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
+| 单文件体积 | 约 3.26 MB（全部图片 base64 内嵌） |
+
 ---
 
 ## 新增一期的流程
@@ -403,6 +418,24 @@ tar 管道上传到 /usr/share/nginx/html/abroad-history-magazine/
 > 卷终翻为青铜绿深底 `.end`（#232b26，与第 09 期浅底 #d4c7ac 反向）+ `.finis`／`.posts`（三段追述左缘铜线），
 > 与第 01—09 期九套容器**十向互斥**；章头编号仍为 `PROLEGOMENA`／`CH.01—CH.06`／`CH.09`（图版）／`CH.10`（对读），
 > 冒烟脚本以第 01—09 期 49 个旧容器名做精确集合否定断言，命中 0，
+> 并对上述 14 项结构差异逐条正面断言。
+
+> 第 15 期《铁腕》再换为「北海木构 · 长船龙骨」——
+> 版面骨架换成上下两道齿饰带（`.page::before`／`.page::after`，`repeating-linear-gradient` 短齿）配四重内嵌双线书框（`inset 0 0 0 12px` 朱线）；
+> 页眉改三格 `.stafn`／`.pn`／`.rt`／`.iss`（深松绿方章页码 + 居中刊题 + 右期次，替掉第 14 期两格 `.mihrab`）；
+> 章头改长船横桁 `.langskip`／`.lsk`／`.lk`／`.lt` + 中置盾徽 `.skjold`／`.sn`／`.sl`（替掉第 14 期圆穹 `.qubba`）；
+> 夹注改右浮动叙事帖 `.thatr`／`.tt`（顶缘绳编纹，替掉第 14 期左浮动 `.hisba`）；
+> 引文改木纹叠板法谚牌 `.mal`／`.mt`／`.ms` + 火漆印 `.wax`（替掉第 14 期御案 `.diwan`）；
+> 年表改年份在左的深绿方章 `.annal`／`.ar`／`.ay`／`.ae`（`.ah` 表头，替掉第 14 期年份在右的 `.sabika`）；
+> 名录改四列征召表 `.leid`／`.li`／`.ln`／`.lb`／`.lx`（替掉第 14 期三列 `.majlis`）；
+> 铭帖改圆首刻符石 `.steinn`／`.stxt`／`.ssrc`（渐变石色 + 顶缘刻齿，替掉第 14 期 `.huruf`）；
+> 文书改双线内框契约书 `.satt`／`.srow`／`.sk`／`.sv`（替掉第 14 期 `.khutba`）；
+> 新增船队比例条 `.floti`／`.frow`／`.flab`／`.fbar`／`.fship`／`.fnote`（替掉第 14 期路线图签 `.tariq`）；
+> 对读改深浅双栏 `.tveir`／`.side.l`／`.side.r`／`.sh`（左栏深松绿反白、中以虚线相衔，替掉第 14 期天平 `.mizan`）；
+> 封面改左对齐巨字 `.drakki`／`.drakki-lat`／`.drakki-name`／`.drakki-rule`／`.drakki-art`／`.drakki-fact`／`.drakki-edge`（替掉第 14 期圆扉页 `.rawza`）；
+> 卷终改深松绿 `.end`（--pine-2 #13251f），新增真表格「图幅总目」`.skra` 与独立的「本期体例说明」卷终块 `.skyring`（替掉第 14 期 `.khazna`）；
+> 页脚改三格 `.fotr`／`.fr`（替掉第 14 期 `.waqf`／`.imza`）；
+> 与第 01—14 期旧容器**互斥**（冒烟以第 13、14 期 42 个旧类名做否定断言，命中 0），
 > 并对上述 14 项结构差异逐条正面断言。
 
 ## 许可
