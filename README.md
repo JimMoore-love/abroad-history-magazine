@@ -53,6 +53,8 @@
 │   └── index.html                 ← 第 16 期《燃烛》· 阿尔弗雷德（英格兰）
 ├── friedrich-heresy-17/
 │   └── index.html                 ← 第 17 期《异端》· 腓特烈二世（神圣罗马 · 德意志）
+├── louis-mirror-18/
+│   └── index.html                 ← 第 18 期《镜厅》· 路易十四（法兰西）
 └── .github/workflows/deploy.yml   ← CI/CD：push 即上线
 ```
 
@@ -61,7 +63,7 @@
 `../cyrus-anshan-6/`、`../pericles-longwalls-7/`、`../david-kidron-8/`、
 `../ashurbanipal-nineveh-9/`、`../suppiluliuma-dahamunzu-10/`、`../trajan-dacia-11/` 与
 `../justinian-codex-12/`、`../charlemagne-coronation-13/`、`../harun-baghdad-14/`、`../harald-hardrada-15/`、`../alfred-candle-16/`、
-`../friedrich-heresy-17/`（各期构建工程，含 `parts/` 分片、
+`../friedrich-heresy-17/`、`../louis-mirror-18/`（各期构建工程，含 `parts/` 分片、
 `_build.py` / `_verify.py` / `_css.js` / `_smoke.js` 三件套、`_maps.py` 舆图引擎、
 `_img_post.py` 插画后处理），以及系列级脚本 `../_deploy_prep.py`、`../_gh_secrets.py`。
 
@@ -88,8 +90,9 @@
 | 15 | 铁腕 | 哈拉尔德·西居尔兹松 | 北欧 · 维京 | `harald-hardrada-15` |
 | 16 | 燃烛 | 阿尔弗雷德 | 英格兰 | `alfred-candle-16` |
 | 17 | 异端 | 腓特烈二世 | 神圣罗马 · 德意志 | `friedrich-heresy-17` |
+| 18 | 镜厅 | 路易十四 | 法兰西 | `louis-mirror-18` |
 
-> 共 **17 期 / 17 个文明**。首页每页 3 期，现为 6 页（末页 2 期）。
+> 共 **18 期 / 18 个文明**。首页每页 3 期，现为 6 页（末页 3 期）。
 
 ### 第 01 期体量
 
@@ -294,6 +297,18 @@
 | 图表 | 15 幅（三格菱形页码页眉、金框数字章章头、全宽旁注、金印引文、双栏年表、双栏登录册、金线敕书、纵向柱列、双栏目录、三冕冠牌、异底双栏对读、两造所据、深紫夜底封面、图幅总目、体例说明等） |
 | 图幅合计 | 15 幅 + 封面 1 幅（无编号） |
 | 单文件体积 | 约 3.19 MB（全部图片 base64 内嵌） |
+
+### 第 18 期体量
+
+| 项 | 数 |
+|---|---|
+| 页 | 11（封面 / 开篇 / 六卷 / 图版 / 对读 / 卷终） |
+| 汉字 | 约 34,349（去标签后计；正文 DOM 文本 35,164） |
+| AI 生成插画 | 12 幅（封面 1 + 正文 11，封面无编号） |
+| 舆图与示意图 | 3 幅（法兰西王国与边境要塞 / 西班牙王位继承战争的西欧战场两幅程序依真实经纬度绘制，凡尔赛宫苑平面一幅为手绘示意、不按比例） |
+| 图表 | 15 幅（金廊三格页眉、拱券章头、镜面引文、镜面旁注、齿饰年表、圆牌登录册、椭圆印诏书、纵向柱列、点线目录、镜面三片、异底双栏对读、深靛夜底封面、图幅总目、体例说明等） |
+| 图幅合计 | 14 幅编号（封面 1 幅无编号，全期 15 幅） |
+| 单文件体积 | 约 3.35 MB（全部图片 base64 内嵌） |
 
 ---
 
@@ -502,6 +517,23 @@ tar 管道上传到 /usr/share/nginx/html/abroad-history-magazine/
 > 目录改双栏 `.registrum`／`.rg-no`／`.rg-ti`／`.rg-pg`（替掉第 16 期 `.indiculus`）；
 > 新增三冕冠牌 `.tricorona`／`.tc`／`.tc-n`／`.tc-t`／`.tc-p`；
 > 与第 01—16 期旧容器**互斥**（冒烟以 120 个旧容器名 + 全部旧期非基线 class token 精确集合做否定断言，命中 0），
+> 并对上述 14 项结构差异逐条正面断言。
+
+> 第 18 期《镜厅》再换为「凡尔赛镜厅 · 金廊倒影」——
+> 版面骨架换成左右通高镜面壁柱（`.page::before`／`.page::after`，白云石与浅蓝镜片相间的竖纹）配三重黄铜细线书框（群青 1px + 纸色隔线 + 青铜金 1px，替掉第 17 期上下齿饰带与四重双线框）；
+> 页眉改单线横楣 `.gl-ent`／`.gl-ent-l`／`.gl-ent-c`（刊题内嵌金点 `<i>`）／`.gl-fol`（椭圆镜章页码，替掉第 17 期 `.intitulatio`／`.it-fol`）；
+> 章头改拱券章 `.gl-arcade`／`.gl-arc-keystone`／`.gl-arc-num`（拱心石数字章）／`.gl-arc-lat`／`.gl-arc-title`／`.gl-arc-sub`（替掉第 17 期 `.capitulare`／`.cap-num`）；
+> 夹注改镜面旁注 `.gl-reflet`／`.gl-ref-k`（替掉第 17 期 `.scholion`）；
+> 引文改首字下沉镜面引文 `.gl-parole`／`.gl-par-h`／`.gl-par-t`／`.gl-par-s`（替掉第 17 期 `.bullarium`）；
+> 年表改四列齿饰格 `.gl-frise`／`.gl-fr-h`／`.gl-fr-cell`（`key` 加重）／`.gl-fr-y`／`.gl-fr-e`（替掉第 17 期 `.fastorum`／`.fa-item`）；
+> 名录改双列登录册 `.gl-registre`／`.gl-reg-item`／`.gl-reg-no`（圆牌号）／`.gl-reg-nm`／`.gl-reg-ps`（替掉第 17 期 `.matricula`／`.matric`）；
+> 诏书改椭圆印诏书 `.gl-ordonnance`／`.gl-ordo-h`／`.gl-ordo-t`／`.gl-ordo-sig`（右下落椭圆印，替掉第 17 期 `.privilegium`／`.pv-sig`）；
+> 图例改纵向柱列 `.gl-colonne`／`.gl-col-t`／`.gl-col-row`／`.gl-col-lab`／`.gl-col-track`／`.gl-col-fill`／`.gl-col-val`／`.gl-col-note`（替掉第 17 期 `.computus`／`.cp-col`）；
+> 对读改异底双栏 `.gl-diptych`／`.gl-dip-l`／`.gl-dip-r`／`.gl-dip-tag`／`.gl-dip-h`／`.gl-dip-p`，另设两造所据 `.gl-notule`／`.gl-not-t`／`.gl-not-n`（替掉第 17 期 `.bifacies`／`.acta`）；
+> 封面改深靛夜底 `.gl-couverture`／`.gl-cov-sun`（放射日光）／`.gl-cov-lat`／`.gl-cov-name`（`.gl-cov-a`＋`.gl-cov-b`）／`.gl-cov-rule`／`.gl-cov-iss`／`.gl-cov-art`／`.gl-cov-fact`（四格）／`.gl-cov-edge`（替掉第 17 期 `.majestas`／`.mj-fact`）；
+> 卷终改深靛夜底 `.end`（`--night #0f1828`），卷终文字 `.gl-apoth`／`.gl-apoth-sig`、徽记 `.gl-embleme`、三面镜 `.gl-reflets`／`.gl-pane`／`.gl-pnum`／`.gl-plab`／`.gl-ptxt`，真表格「图幅总目」改 `.gl-inventaire`、体例说明 `.gl-pratique`／`.gl-prat-h`，双端页脚 `.gl-colophon`／`.gl-col-r`（替掉第 17 期 `.transitus`／`.signaculum`／`.tabulae`／`.praefatio`／`.coronis`）；
+> 目录改点线 `.gl-sommaire`／`.gl-som-no`／`.gl-som-ti`／`.gl-som-dots`／`.gl-som-pg`（替掉第 17 期 `.registrum`）；
+> 与第 01—17 期旧容器**互斥**（冒烟以 197 个旧容器名 + 全部旧期非基线 class token 精确集合做否定断言，命中 0），
 > 并对上述 14 项结构差异逐条正面断言。
 
 ## 许可
